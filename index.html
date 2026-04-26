@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Text</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      padding: 12px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #status {
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Send Text to Laptop</h1>
+  <textarea id="textInput" placeholder="Type or paste text here..."></textarea>
+  <br>
+  <button id="sendButton">Send</button>
+  <p id="status"></p>
+
+  <script>
+    const SERVER_URL = "https://your-server-url.onrender.com/send";
+
+    async function sendText() {
+      const text = document.getElementById("textInput").value;
+      const status = document.getElementById("status");
+
+      try {
+        const response = await fetch(SERVER_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ text })
+        });
+
+        if (!response.ok) {
+          throw new Error("Request failed");
+        }
+
+        status.textContent = "Sent successfully.";
+        document.getElementById("textInput").value = "";
+      } catch (error) {
+        status.textContent = "Send failed. Check your server URL.";
+      }
+    }
+
+    document.getElementById("sendButton").addEventListener("click", sendText);
+  </script>
+</body>
+</html>
