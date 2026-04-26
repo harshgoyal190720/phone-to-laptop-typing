@@ -4,8 +4,7 @@ import time
 import pyautogui
 import requests
 
-# Replace this with your public Flask server URL after deployment.
-SERVER_URL = "https://your-server-url.onrender.com/get"
+SERVER_URL = "https://phone-to-laptop-typing.onrender.com/get"
 POLL_INTERVAL = 2.5
 
 
